@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentBridge - Connecting Startups with Talent</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated background particles */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .particle:nth-child(odd) {
+            animation-delay: -2s;
+            animation-duration: 8s;
+        }
+
+        .particle:nth-child(even) {
+            animation-delay: -4s;
+            animation-duration: 10s;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: "🚀";
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+          
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Main container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Hero section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #fff, #e0e7ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease-out;
+           font-family: "Times New Roman", Times, serif;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.2s both;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Tab system */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 50px;
+            padding: 0.5rem;
+            animation: fadeInUp 1s ease-out 0.4s both;
+          font-family: "Times New Roman", Times, serif;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+          font-family: "Times New Roman", Times, serif;
+        }
+
+        .tab.active {
+            background: linear-gradient(45deg, #4f46e5, #7c3aed);
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.3);
+            transform: translateY(-2px);
+          font-family: "Times New Roman", Times, serif;
+        }
+
+        .tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .tab:hover::before {
+            left: 100%;
+        }
+
+        /* Content sections */
+        .content {
+            display: none;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+          font-family: "Times New Roman", Times, serif;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(45deg, #4f46e5, #7c3aed, #ec4899);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .card h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+          font-family: "Times New Roman", Times, serif;
+        }
+
+        .card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+          font-family: "Times New Roman", Times, serif;
+        }
+
+        /* Forms */
+        .form-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: white;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 20px rgba(79, 70, 229, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+           font-family: "Times New Roman", Times, serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #4f46e5, #7c3aed);
+            color: white;
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        /* Job listings */
+        .job-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .job-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .job-item:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .job-title {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        .company-name {
+            color: #a78bfa;
+            font-weight: 600;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        .job-meta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .job-tag {
+            background: rgba(79, 70, 229, 0.3);
+            color: #c7d2fe;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        .job-description {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        /* Stats section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            color: beige;
+            text-align: center;
+            margin: 3rem 0;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        .stat-item {
+            text-align: center;
+            color: white;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+        background: linear-gradient(45deg,#e0e7ff,#fff,#a78bfa);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .tabs {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .tab {
+                width: 100%;
+                text-align: center;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .nav {
+                padding: 0 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation" id="bgAnimation"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="#" class="logo">Start X</a>
+            <div class="nav-links">
+                <a href="#" class="nav-link">About</a>
+                <a href="#" class="nav-link">Features</a>
+                <a href="#" class="nav-link">Contact</a>
+                <button class="btn btn-secondary" onclick="showLogin()">Login/Sign Up</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>Connect Startups with Amazing Talent</h1>
+            <p>Bridging the gap between innovative startups and qualified professionals, creating opportunities for freshers and experienced talent alike.</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number" data-count="2500">0</span>
+                <span class="stat-label">Active Startups</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" data-count="15000">0</span>
+                <span class="stat-label">Prospective Candidates</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" data-count="8500">0</span>
+                <span class="stat-label">Jobs Posted</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" data-count="95">0</span>
+                <span class="stat-label">Success Rate %</span>
+            </div>
+        </div>
+
+        <!-- Tab System -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('startups', this)">Startups</button>
+            <button class="tab" onclick="switchTab('jobseekers', this)">Prospective Candidates</button>
+            <button class="tab" onclick="switchTab('jobs', this)">Browse Jobs</button>
+        </div>
+
+        <!-- Startup Content -->
+        <div id="startups" class="content active">
+            <div class="cards">
+                <div class="card">
+                    <h3>🎯 Find Perfect Talent</h3>
+                    <p>Access a curated pool of qualified professionals, from fresh graduates to experienced experts, all eager to join innovative startups.</p>
+                    <button class="btn btn-primary" onclick="showStartupRegistration()">Register Your Startup</button>
+                </div>
+                <div class="card">
+                    <h3>⚡ Fast Hiring Process</h3>
+                    <p>Streamlined recruitment process with AI-powered matching, reducing time-to-hire by 60% while finding the best cultural fits.</p>
+                    <button class="btn btn-secondary" onclick="showDemo()">See Demo</button>
+                </div>
+                <div class="card">
+                    <h3>📊 Analytics Dashboard</h3>
+                    <p>Track your hiring metrics, candidate pipeline, and team growth with our comprehensive analytics and reporting tools.</p>
+                    <button class="btn btn-secondary" onclick="showAnalytics()">View Analytics</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Job Seekers Content -->
+        <div id="jobseekers" class="content">
+            <div class="cards">
+                <div class="card">
+                    <h3>🚀 Join Innovative Startups</h3>
+                    <p>Discover exciting opportunities at fast-growing startups where your ideas matter and your career can accelerate rapidly.</p>
+                    <button class="btn btn-primary" onclick="showJobSeekerRegistration()">Create Profile</button>
+                </div>
+                <div class="card">
+                    <h3>📈 Skill Development</h3>
+                    <p>Access free courses, mentorship programs, and skill assessments to enhance your marketability and career prospects.</p>
+                    <button class="btn btn-secondary" onclick="showSkills()">Explore Skills</button>
+                </div>
+                <div class="card">
+                    <h3>🤝 Networking Opportunities</h3>
+                    <p>Connect with like-minded professionals, attend virtual events, and build relationships that advance your career.</p>
+                    <button class="btn btn-secondary" onclick="showNetworking()">Join Community</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Jobs Content -->
+        <div id="jobs" class="content">
+            <div class="job-list">
+                <div class="job-item">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">Frontend Developer</div>
+                            <div class="company-name">Krutrim</div>
+                        </div>
+                        <button class="btn btn-primary btn-sm">Apply Now</button>
+                    </div>
+                    <div class="job-meta">
+                        <span class="job-tag">Remote</span>
+                        <span class="job-tag">Full-time</span>
+                        <span class="job-tag">600,000-800,000</span>
+                        <span class="job-tag">React</span>
+                    </div>
+                    <div class="job-description">
+                        Join our dynamic team to build cutting-edge web applications using React, TypeScript, and modern development practices. Perfect for freshers with strong fundamentals.
+                    </div>
+                </div>
+
+                <div class="job-item">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">Product Manager</div>
+                            <div class="company-name">Venture Captalist</div>
+                        </div>
+                        <button class="btn btn-primary btn-sm">Apply Now</button>
+                    </div>
+                    <div class="job-meta">
+                        <span class="job-tag">Hybrid</span>
+                        <span class="job-tag">Full-time</span>
+                        <span class="job-tag">700,000-800,000</span>
+                        <span class="job-tag">Strategy</span>
+                    </div>
+                    <div class="job-description">
+                        Lead product strategy and execution for our revolutionary fintech platform. Looking for someone passionate about user experience and data-driven decisions.
+                    </div>
+                </div>
+
+                <div class="job-item">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">Data Scientist</div>
+                            <div class="company-name">AI Solutions Ltd.</div>
+                        </div>
+                        <button class="btn btn-primary btn-sm">Apply Now</button>
+                    </div>
+                    <div class="job-meta">
+                        <span class="job-tag">On-site</span>
+                        <span class="job-tag">Full-time</span>
+                        <span class="job-tag">800,000-1,000,000</span>
+                        <span class="job-tag">Python</span>
+                    </div>
+                    <div class="job-description">
+                        Analyze complex datasets and build machine learning models to drive business insights. Great opportunity for recent graduates in data science or related fields.
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn btn-secondary">Load More Jobs</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generate background particles
+        function createParticles() {
+            const bgAnimation = document.getElementById('bgAnimation');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                bgAnimation.appendChild(particle);
+            }
+        }
+
+        // Tab switching
+        function switchTab(tabName, element) {
+            // Remove active class from all tabs and content
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.content').forEach(content => content.classList.remove('active'));
+            
+            // Add active class to clicked tab and corresponding content
+            element.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // Counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('[data-count]');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-count'));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    counter.textContent = Math.floor(current).toLocaleString();
+                }, 16);
+            });
+        }
+
+        // Modal functions (placeholder implementations)
+        function showStartupRegistration() {
+            alert('Startup Registration Modal would open here!\n\nFeatures:\n- Company details form\n- Team information\n- Job posting dashboard\n- Candidate management tools');
+        }
+
+        function showJobSeekerRegistration() {
+            alert('Job Seeker Registration Modal would open here!\n\nFeatures:\n- Profile creation\n- Resume upload\n- Skill assessment\n- Job matching preferences');
+        }
+
+        function showLogin() {
+            alert('Login Modal would open here!\n\nOptions:\n- Startup login\n- Job seeker login\n- Social media authentication\n- Forgot password recovery');
+        }
+
+        function showDemo() {
+            alert('Interactive Demo would launch here!\n\nDemo includes:\n- Dashboard walkthrough\n- Hiring workflow\n- Candidate screening\n- Analytics overview');
+        }
+
+        function showAnalytics() {
+            alert('Analytics Dashboard Preview:\n\n📊 Hiring Metrics\n📈 Candidate Pipeline\n📋 Job Performance\n💰 Cost per Hire\n⏱️ Time to Fill');
+        }
+
+        function showSkills() {
+            alert('Skill Development Portal:\n\n💻 Technical Courses\n🎯 Soft Skills Training\n📜 Certification Programs\n👥 Mentorship Matching');
+        }
+
+        function showNetworking() {
+            alert('Networking Community:\n\n🤝 Professional Groups\n📅 Virtual Events\n💬 Discussion Forums\n🎤 Speaker Sessions');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            setTimeout(animateCounters, 500);
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add interactive hover effects
+        document.querySelectorAll('.card, .job-item').forEach(element => {
+            element.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            element.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
